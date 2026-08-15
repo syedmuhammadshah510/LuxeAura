@@ -227,9 +227,9 @@
       const addr = order.shippingAddress || (cust.address || {});
       if (typeof addr === "object") {
         document.getElementById("conf-shipping-address").innerHTML = `
-          ${addr.street || addr.address || '34 Avenue Montaigne'} ${addr.apt ? `(${addr.apt})` : ''}<br>
-          ${addr.city || 'Paris'}, ${addr.state || 'IDF'} ${addr.zip || '75008'}<br>
-          ${addr.country || 'France'}
+          ${addr.street || addr.address || 'University Road'} ${addr.apt ? `(${addr.apt})` : ''}<br>
+          ${addr.city || 'Peshawar'}, ${addr.state || 'KPK'} ${addr.zip || '25000'}<br>
+          ${addr.country || 'Pakistan'}
         `;
       } else if (typeof addr === "string") {
         document.getElementById("conf-shipping-address").textContent = addr;
