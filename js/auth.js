@@ -266,7 +266,7 @@ const AuthService = {
         }
       } else {
         container.innerHTML = `
-          <a href="login.html" class="action-btn auth-signin-btn" title="Sign In" aria-label="Sign In">
+          <a href="login.html" class="auth-signin-btn" title="Sign In" aria-label="Sign In">
             <i class="fa-regular fa-user"></i>
             <span class="auth-btn-text">Sign In</span>
           </a>
