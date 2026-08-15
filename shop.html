@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Haute Catalog | LuxeAura</title>
+  <meta name="description" content="Browse the full collection of LuxeAura handcrafted women's leather bags and luxury niche perfumes.">
+  
+  <link rel="icon" type="image/jpeg" href="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="announcement-bar" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-content">
+        <span>✨ Complimentary Worldwide Express Delivery on Orders Over $250</span>
+        <span>•</span>
+        <span class="announcement-highlight">Code: LUXE25</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header & Navigation -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="brand-logo-link" aria-label="LuxeAura Homepage">
+        <img src="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Official Logo" class="brand-logo-img">
+        <div class="brand-name-group">
+          <span class="brand-title">LuxeAura</span>
+          <span class="brand-subtitle">High-End Fashion</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link active">Shop All</a>
+        <a href="handbags.html" class="nav-link">Handbags</a>
+        <a href="perfumes.html" class="nav-link">Perfumes</a>
+        <a href="index.html#categories-section" class="nav-link">Categories</a>
+        <a href="admin/index.html" class="nav-link admin-nav-link" title="Admin Dashboard"><i class="fa-solid fa-gauge-high" style="font-size:0.78rem;"></i><span>Admin</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="action-btn search-trigger" aria-label="Search Catalog"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="action-btn wishlist-trigger" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="badge-count wishlist-badge-count" style="display:none;">0</span></button>
+        <button class="action-btn cart-trigger" aria-label="Shopping Bag"><i class="fa-solid fa-bag-shopping"></i><span class="badge-count cart-badge-count" style="display:none;">0</span></button>
+        <!-- User Account / Auth Trigger -->
+        <div class="auth-nav-container"></div>
+
+        <button class="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <div class="brand-name-group">
+        <span class="brand-title">LuxeAura</span>
+        <span class="brand-subtitle">High-End Fashion</span>
+      </div>
+      <button class="mobile-drawer-close" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link">Home <i class="fa-solid fa-chevron-right" style="font-size:0.9rem;"></i></a></li>
+      <li><a href="shop.html" class="mobile-nav-link active">Shop All <i class="fa-solid fa-chevron-right" style="font-size:0.9rem;"></i></a></li>
+      <li><a href="handbags.html" class="mobile-nav-link">Handbags Collection <i class="fa-solid fa-chevron-right" style="font-size:0.9rem;"></i></a></li>
+      <li><a href="perfumes.html" class="mobile-nav-link">Niche Perfumes <i class="fa-solid fa-chevron-right" style="font-size:0.9rem;"></i></a></li>
+      <li><a href="admin/index.html" class="mobile-nav-link" style="color:var(--gold-dark); font-weight:600;"><i class="fa-solid fa-gauge-high" style="font-size:0.9rem; margin-right:8px;"></i>Admin Dashboard <i class="fa-solid fa-chevron-right" style="font-size:0.9rem;"></i></a></li>
+    </ul>
+    <div id="mobile-drawer-auth-link" style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border-subtle);"></div>
+  </div>
+
+  <main>
+    <!-- Shop Hero -->
+    <section class="catalog-hero">
+      <div class="container">
+        <div class="breadcrumbs">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Shop All</span>
+        </div>
+        <span class="section-subtitle">The Complete Collection</span>
+        <h1 class="section-title">Haute Fashion & Fragrances</h1>
+        <p class="section-description" style="max-width:640px; margin:0 auto;">
+          Explore all 38 signature creations from our Florentine leather ateliers and Grasse fragrance compounding laboratories.
+        </p>
+        <div class="gold-divider"></div>
+      </div>
+    </section>
+
+    <!-- Catalog Content -->
+    <section class="section" style="padding-top:40px;">
+      <div class="container">
+        <!-- Toolbar: Category Selector & Sort -->
+        <div class="catalog-toolbar">
+          <div class="filter-pills" id="shop-category-filters">
+            <button class="filter-pill active" data-category="all">All Creations (38)</button>
+            <button class="filter-pill" data-category="handbags">Handbags (21)</button>
+            <button class="filter-pill" data-category="perfumes">Perfumes (17)</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <!-- Filter Search -->
+            <div style="position:relative;">
+              <input type="text" id="shop-search-filter" placeholder="Filter by keyword..." style="background:#FFFFFF; border:1px solid var(--border-medium); border-radius:var(--radius-full); padding:8px 16px 8px 34px; font-size:0.82rem; width:180px;">
+              <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:0.75rem; color:#8C8680;"></i>
+            </div>
+
+            <!-- Sort -->
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="shop-sort" style="font-size:0.82rem; font-weight:600; text-transform:uppercase; color:var(--text-secondary);">Sort:</label>
+              <select id="shop-sort" class="catalog-sort-select">
+                <option value="featured">Featured / Curated</option>
+                <option value="name-az">Name: A to Z</option>
+                <option value="name-za">Name: Z to A</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Client Rating</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="shop-catalog-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Luxury Brand Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-logo">
+            <img src="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Brand Logo">
+            <span class="brand-title">LuxeAura</span>
+          </div>
+          <p class="footer-about">
+            LuxeAura is an international luxury house dedicated to the art of fine Italian leather accessories and masterfully compounded niche perfumery.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="handbags.html">All Handbags</a></li>
+            <li><a href="perfumes.html">Niche Perfumes</a></li>
+            <li><a href="shop.html">Complete Catalog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Concierge</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Care Instructions</a></li>
+            <li><a href="shop.html">Complimentary Shipping</a></li>
+            <li><a href="shop.html">Bespoke Concierge</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Maison Contact</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>34 Avenue Montaigne, 75008 Paris, France</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>concierge@luxeaura-haute.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>© 2026 LuxeAura Haute Luxury Inc. All rights reserved.</p>
+          <div class="payment-badges">
+            <i class="fa-brands fa-cc-visa"></i>
+            <i class="fa-brands fa-cc-mastercard"></i>
+            <i class="fa-brands fa-cc-amex"></i>
+            <i class="fa-brands fa-cc-apple-pay"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer Backdrop -->
+  <div class="drawer-backdrop"></div>
+
+  <!-- Side Cart Drawer -->
+  <div class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">Shopping Bag</h3>
+      <button class="cart-drawer-close" aria-label="Close Shopping Bag">&times;</button>
+    </div>
+    <div class="cart-shipping-goal">
+      <div class="shipping-goal-text">
+        <span>Add $250 for Complimentary Express Shipping</span>
+        <span>0%</span>
+      </div>
+      <div class="shipping-progress-track">
+        <div class="shipping-progress-bar"></div>
+      </div>
+    </div>
+    <div class="cart-drawer-items"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-subtotal-row">
+        <span class="cart-subtotal-label">Subtotal</span>
+        <span class="cart-subtotal-val">$0</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="goToCheckout()">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="cart-drawer wishlist-drawer">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">Your Wishlist</h3>
+      <button class="cart-drawer-close wishlist-drawer-close" aria-label="Close Wishlist">&times;</button>
+    </div>
+    <div class="cart-drawer-items wishlist-drawer-items"></div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal">
+    <div class="container">
+      <div class="search-modal-header">
+        <span class="section-subtitle" style="margin:0;">LuxeAura Search</span>
+        <button class="search-modal-close" style="font-size:1.8rem; cursor:pointer;" aria-label="Close Search">&times;</button>
+      </div>
+      <div class="search-input-wrapper">
+        <input type="text" class="search-input-field" placeholder="Search handcrafted bags, fragrance families, notes...">
+        <button class="search-icon-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+      <div class="search-results-container">
+        <div class="search-results-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="quick-view-modal">
+    <button class="quick-view-close" aria-label="Close Quick View">&times;</button>
+    <div class="quick-view-body"></div>
+  </div>
+
+  <!-- Firebase SDKs (CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const grid = document.getElementById("shop-catalog-grid");
+      const categoryFiltersContainer = document.getElementById("shop-category-filters");
+      const searchInput = document.getElementById("shop-search-filter");
+      const sortSelect = document.getElementById("shop-sort");
+
+      let allProducts = [];
+      let currentCategory = "all";
+      let currentQuery = "";
+      let currentSort = "featured";
+
+      function updateCategoryFilters(products) {
+        if (!categoryFiltersContainer) return;
+        const distinctCategories = ProductService.getDistinctCategories(products);
+        categoryFiltersContainer.innerHTML = `
+          <button class="filter-pill ${currentCategory === 'all' ? 'active' : ''}" data-category="all">All Creations (${products.length})</button>
+          ${distinctCategories.map(cat => {
+            const count = products.filter(p => (p.category || "").toLowerCase() === cat).length;
+            const formattedName = cat.charAt(0).toUpperCase() + cat.slice(1);
+            return `<button class="filter-pill ${currentCategory === cat ? 'active' : ''}" data-category="${cat}">${formattedName} (${count})</button>`;
+          }).join("")}
+        `;
+
+        categoryFiltersContainer.querySelectorAll(".filter-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            categoryFiltersContainer.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentCategory = btn.dataset.category;
+            render();
+          });
+        });
+      }
+
+      // 1. Instant Fast Pre-render (0ms delay)
+      const immediate = ProductService.getAllProducts();
+      if (immediate && immediate.length > 0) {
+        allProducts = immediate;
+        updateCategoryFilters(immediate);
+        render();
+      } else if (grid) {
+        grid.innerHTML = ProductService.createSkeletonCardsHtml(8);
+      }
+
+      // 2. Fast Network Refresh
+      try {
+        allProducts = await ProductService.getProducts();
+        updateCategoryFilters(allProducts);
+        render();
+      } catch (err) {
+        console.warn("Shop catalog fetch notice:", err);
+        if (!allProducts || allProducts.length === 0) {
+          if (grid) {
+            grid.innerHTML = ProductService.createErrorStateHtml(
+              "Unable to connect to LuxeAura Maison Firestore collection. Please check your connection and retry.",
+              "location.reload()"
+            );
+          }
+        }
+      }
+
+      function render() {
+        if (!grid) return;
+        let items = [...allProducts];
+
+        // 1. Category Filter
+        if (currentCategory !== "all") {
+          items = items.filter(p => (p.category || "").toLowerCase() === currentCategory.toLowerCase());
+        }
+
+        // 2. Live Search Filter
+        if (currentQuery.trim()) {
+          const q = currentQuery.toLowerCase().trim();
+          items = items.filter(p => 
+            (p.name && p.name.toLowerCase().includes(q)) ||
+            (p.title && p.title.toLowerCase().includes(q)) ||
+            (p.subtitle && p.subtitle.toLowerCase().includes(q)) ||
+            (p.subcategory && p.subcategory.toLowerCase().includes(q)) ||
+            (p.description && p.description.toLowerCase().includes(q))
+          );
+        }
+
+        // 3. Sort Order
+        if (currentSort === "price-low") {
+          items.sort((a, b) => a.price - b.price);
+        } else if (currentSort === "price-high") {
+          items.sort((a, b) => b.price - a.price);
+        } else if (currentSort === "name-az") {
+          items.sort((a, b) => (a.title || a.name).localeCompare(b.title || b.name));
+        } else if (currentSort === "name-za") {
+          items.sort((a, b) => (b.title || b.name).localeCompare(a.title || a.name));
+        } else if (currentSort === "rating") {
+          items.sort((a, b) => (b.rating || 5) - (a.rating || 5));
+        }
+
+        // 4. Render or Empty State
+        if (items.length === 0) {
+          grid.innerHTML = ProductService.createEmptyStateHtml("No creations found matching your filter selection.");
+          return;
+        }
+
+        grid.innerHTML = items.map(p => createProductCardHtml(p)).join("");
+        attachProductCardEvents(grid);
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          currentQuery = e.target.value;
+          render();
+        });
+      }
+
+      if (sortSelect) {
+        sortSelect.addEventListener("change", (e) => {
+          currentSort = e.target.value;
+          render();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

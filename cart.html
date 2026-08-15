@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Bag | LuxeAura Haute Luxury</title>
+  <meta name="description" content="Review your curated selection of luxury Italian handbags and niche perfumes before checkout.">
+  
+  <link rel="icon" type="image/jpeg" href="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="announcement-bar" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-content">
+        <span>✨ Complimentary Worldwide Express Delivery on Orders Over $250</span>
+        <span>•</span>
+        <span class="announcement-highlight">Code: LUXE25</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header & Navigation -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="brand-logo-link" aria-label="LuxeAura Homepage">
+        <img src="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Official Logo" class="brand-logo-img">
+        <div class="brand-name-group">
+          <span class="brand-title">LuxeAura</span>
+          <span class="brand-subtitle">High-End Fashion</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop All</a>
+        <a href="handbags.html" class="nav-link">Handbags</a>
+        <a href="perfumes.html" class="nav-link">Perfumes</a>
+        <a href="index.html#categories-section" class="nav-link">Categories</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="action-btn search-trigger" aria-label="Search Catalog"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="action-btn wishlist-trigger" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="badge-count wishlist-badge-count" style="display:none;">0</span></button>
+        <button class="action-btn cart-trigger" aria-label="Shopping Bag"><i class="fa-solid fa-bag-shopping"></i><span class="badge-count cart-badge-count" style="display:none;">0</span></button>
+        <!-- User Account / Auth Trigger -->
+        <div class="auth-nav-container"></div>
+        <button class="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:40px; padding-bottom:80px;">
+    <div class="container">
+      <div class="breadcrumbs" style="margin-bottom:24px;">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="shop.html">Shop</a>
+        <span>/</span>
+        <span>Shopping Bag</span>
+      </div>
+
+      <div class="section-header" style="text-align:left; margin-bottom:30px;">
+        <span class="section-subtitle">Curated Bag</span>
+        <h1 class="section-title" style="margin-bottom:0;">Your Haute Shopping Bag</h1>
+      </div>
+
+      <div id="full-cart-container" style="display:grid; grid-template-columns:1.35fr 0.65fr; gap:36px; align-items:start;">
+        <!-- Left: Cart Items Table / List -->
+        <div style="background:#FFFFFF; border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:30px; box-shadow:var(--shadow-xs);">
+          <div class="shipping-goal-text" id="full-cart-shipping-text" style="font-size:0.85rem; font-weight:600; margin-bottom:8px; display:flex; justify-content:space-between;">
+            <span>Add $250 for Complimentary Express Shipping</span>
+            <span>0%</span>
+          </div>
+          <div class="shipping-progress-track" style="margin-bottom:24px;">
+            <div class="shipping-progress-bar" id="full-cart-progress-bar"></div>
+          </div>
+
+          <div id="full-cart-items-list" style="display:flex; flex-direction:column; gap:20px;">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Right: Summary Card -->
+        <div style="background:#FFFFFF; border:1px solid var(--border-gold); border-radius:var(--radius-lg); padding:30px; box-shadow:var(--shadow-sm); position:sticky; top:30px;">
+          <h3 style="font-family:var(--font-serif); font-size:1.6rem; font-weight:600; margin-bottom:16px;">
+            Summary
+          </h3>
+          <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.95rem; color:var(--text-secondary);">
+            <span>Subtotal</span>
+            <span id="full-cart-subtotal-val" style="font-weight:700; color:var(--text-primary);">$0</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.95rem; color:var(--text-secondary);">
+            <span>Estimated Shipping</span>
+            <span id="full-cart-shipping-val" style="font-weight:600; color:var(--text-primary);">Complimentary</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:16px; margin-top:16px; border-top:2px solid var(--border-subtle); font-family:var(--font-serif); font-size:1.6rem; font-weight:700;">
+            <span>Estimated Total</span>
+            <span id="full-cart-total-val">$0</span>
+          </div>
+
+          <a href="checkout.html" class="btn btn-primary btn-lg" style="width:100%; margin-top:24px;" id="full-cart-checkout-btn">
+            Proceed to Checkout
+          </a>
+          <a href="shop.html" class="btn btn-outline btn-sm" style="width:100%; margin-top:10px;">
+            Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Luxury Brand Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-logo">
+            <img src="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Brand Logo">
+            <span class="brand-title">LuxeAura</span>
+          </div>
+          <p class="footer-about">
+            LuxeAura is an international luxury house dedicated to the art of fine Italian leather accessories and masterfully compounded niche perfumery.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="handbags.html">All Handbags</a></li>
+            <li><a href="perfumes.html">Niche Perfumes</a></li>
+            <li><a href="shop.html">Complete Catalog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Concierge</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Care Instructions</a></li>
+            <li><a href="shop.html">Complimentary Shipping</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Maison Contact</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>34 Avenue Montaigne, 75008 Paris, France</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>© 2026 LuxeAura Haute Luxury Inc. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer Backdrop -->
+  <div class="drawer-backdrop"></div>
+
+  <!-- Side Cart Drawer -->
+  <div class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">Shopping Bag</h3>
+      <button class="cart-drawer-close" aria-label="Close Shopping Bag">&times;</button>
+    </div>
+    <div class="cart-drawer-items"></div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="cart-drawer wishlist-drawer">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">Your Wishlist</h3>
+      <button class="cart-drawer-close wishlist-drawer-close" aria-label="Close Wishlist">&times;</button>
+    </div>
+    <div class="cart-drawer-items wishlist-drawer-items"></div>
+  </div>
+
+  <!-- Firebase SDKs (CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderFullCart();
+      window.addEventListener("luxeaura:cart-updated", renderFullCart);
+    });
+
+    function renderFullCart() {
+      const itemsList = document.getElementById("full-cart-items-list");
+      const subtotalEl = document.getElementById("full-cart-subtotal-val");
+      const shippingEl = document.getElementById("full-cart-shipping-val");
+      const totalEl = document.getElementById("full-cart-total-val");
+      const progressBar = document.getElementById("full-cart-progress-bar");
+      const progressText = document.getElementById("full-cart-shipping-text");
+      const checkoutContainer = document.getElementById("full-cart-container");
+
+      if (!itemsList) return;
+
+      const items = Store.cart;
+      const subtotal = Store.getCartTotal();
+      const freeShippingThreshold = 250;
+
+      if (items.length === 0) {
+        checkoutContainer.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:80px 20px; background:#FFFFFF; border-radius:var(--radius-lg); border:1px solid var(--border-subtle);">
+            <div style="font-size:3rem; color:var(--gold-primary); margin-bottom:16px;"><i class="fa-solid fa-bag-shopping"></i></div>
+            <h2 class="section-title">Your Shopping Bag is Empty</h2>
+            <p class="section-description">Discover our curated haute collection of Italian leather bags and niche perfumes.</p>
+            <a href="shop.html" class="btn btn-primary" style="margin-top:24px;">Explore Catalog</a>
+          </div>
+        `;
+        return;
+      }
+
+      // Update progress bar
+      if (progressBar && progressText) {
+        if (subtotal >= freeShippingThreshold) {
+          progressBar.style.width = "100%";
+          progressText.innerHTML = `<span>Complimentary Express Shipping Unlocked!</span><span><i class="fa-solid fa-check-circle" style="color:#27AE60"></i></span>`;
+        } else {
+          const rem = freeShippingThreshold - subtotal;
+          const pct = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
+          progressBar.style.width = `${pct}%`;
+          progressText.innerHTML = `<span>Add <strong>${Store.formatPrice(rem)}</strong> for Complimentary Express Courier</span><span>${pct}%</span>`;
+        }
+      }
+
+      itemsList.innerHTML = items.map(item => `
+        <div class="cart-item" data-id="${item.id}" data-option="${item.selectedOption || ''}" style="display:grid; grid-template-columns:90px 1fr auto auto; gap:20px; align-items:center; padding:18px 0; border-bottom:1px solid var(--border-subtle);">
+          <img src="${item.image}" alt="${item.name}" style="width:90px; height:100px; object-fit:cover; border-radius:var(--radius-sm); background:var(--bg-alt);">
+          <div>
+            <a href="product-detail.html?id=${item.id}" style="font-family:var(--font-serif); font-size:1.2rem; font-weight:600; display:block; margin-bottom:4px;">${item.name}</a>
+            ${item.selectedOption ? `<div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">${item.selectedOption}</div>` : ''}
+            <div style="font-size:0.9rem; color:var(--text-secondary);">Unit Price: <strong>${Store.formatPrice(item.price)}</strong></div>
+          </div>
+          <div style="text-align:center;">
+            <div class="cart-item-qty" style="margin:0;">
+              <button class="cart-qty-btn qty-dec"><i class="fa-solid fa-minus"></i></button>
+              <span class="cart-qty-val">${item.quantity}</span>
+              <button class="cart-qty-btn qty-inc"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Qty: ${item.quantity}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:var(--font-accent); font-weight:700; font-size:1.1rem; color:var(--text-primary); margin-bottom:8px;">
+              ${Store.formatPrice(item.price * item.quantity)}
+            </div>
+            <button class="cart-item-remove" style="font-size:0.85rem; color:#C0392B; cursor:pointer;" aria-label="Remove item">
+              <i class="fa-regular fa-trash-can"></i> Remove
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      // Event listeners
+      itemsList.querySelectorAll(".cart-item").forEach(el => {
+        const id = el.dataset.id;
+        const opt = el.dataset.option;
+        el.querySelector(".qty-dec")?.addEventListener("click", () => Store.updateQuantity(id, opt, -1));
+        el.querySelector(".qty-inc")?.addEventListener("click", () => Store.updateQuantity(id, opt, 1));
+        el.querySelector(".cart-item-remove")?.addEventListener("click", () => Store.removeFromCart(id, opt));
+      });
+
+      const shipping = subtotal >= freeShippingThreshold ? 0 : 15;
+      subtotalEl.textContent = Store.formatPrice(subtotal);
+      shippingEl.textContent = shipping === 0 ? "Complimentary" : Store.formatPrice(shipping);
+      totalEl.textContent = Store.formatPrice(subtotal + shipping);
+    }
+  </script>
+</body>
+</html>

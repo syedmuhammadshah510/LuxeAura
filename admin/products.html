@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog & Inventory | LuxeAura Administration Portal</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="../Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Admin Styles -->
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand">
+          <img src="../Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Emblem">
+          <span class="sidebar-brand-text">LuxeAura</span>
+        </a>
+        <span class="sidebar-brand-badge">Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Operations</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="index.html" class="sidebar-link">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Overview</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="products.html" class="sidebar-link active">
+              <i class="fa-solid fa-gem"></i>
+              <span>Products</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="orders.html" class="sidebar-link">
+              <i class="fa-solid fa-box-archive"></i>
+              <span>Orders</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../shop.html" target="_blank" class="storefront-link-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>Live Catalog</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="admin-main">
+      <!-- Topbar Header -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-toggle" aria-label="Toggle Navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="page-breadcrumb-title">Product Catalog & Inventory</h1>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Main Home Page Storefront Link -->
+          <a href="../index.html" class="admin-storefront-btn" title="Return to Main Storefront">
+            <i class="fa-solid fa-house"></i>
+            <span>Main Home Page</span>
+          </a>
+
+          <div class="admin-profile-menu">
+            <div class="admin-avatar" id="admin-avatar-initials">AD</div>
+            <div class="admin-info-text">
+              <span class="admin-name" id="admin-user-name">Administrator</span>
+              <span class="admin-role" id="admin-user-role">Master Administrator</span>
+            </div>
+          </div>
+
+          <button id="admin-logout-btn" class="admin-logout-btn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content Body -->
+      <main class="admin-content">
+        <!-- Products Table Card -->
+        <div class="content-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-gem" style="color:var(--admin-accent);"></i>
+              Maison Collection Catalog
+              <span class="badge-count" id="admin-products-total-count" style="font-size:0.75rem; background:rgba(212,175,55,0.15); color:var(--admin-accent); padding:3px 10px; border-radius:20px; font-weight:600;">--</span>
+            </h2>
+
+            <div class="card-actions">
+              <!-- Search Filter -->
+              <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="admin-product-search" class="admin-search-input" placeholder="Search creations by title or ID...">
+              </div>
+
+              <!-- Category Filter -->
+              <select id="admin-product-cat-filter" class="admin-select">
+                <option value="all">All Categories</option>
+                <option value="handbags">Handbags</option>
+                <option value="perfumes">Perfumes</option>
+              </select>
+
+              <!-- Add New Product Button -->
+              <button id="open-add-product-btn" class="btn-action btn-action-primary">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add Creation</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Creation & Subcategory</th>
+                  <th>Product SKU / ID</th>
+                  <th>Category</th>
+                  <th>Atelier Price</th>
+                  <th>Inventory Status</th>
+                  <th>Rating</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-tbody">
+                <tr>
+                  <td colspan="7" style="padding:30px; text-align:center;">
+                    <div class="admin-skeleton" style="height:28px; width:80%; margin:0 auto;"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal Backdrop -->
+  <div id="product-modal-backdrop" class="admin-modal-backdrop">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3 id="product-modal-title" class="modal-title">
+          <i class="fa-solid fa-gem" style="color:var(--admin-accent);"></i>
+          Add New Haute Creation
+        </h3>
+        <button type="button" id="close-product-modal-btn" class="modal-close-btn" aria-label="Close dialog">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="product-modal-form">
+        <div class="modal-body">
+          <input type="hidden" id="prod-id">
+
+          <!-- Row 1: Title -->
+          <div class="admin-form-group">
+            <label class="admin-form-label" for="prod-title">Creation Title *</label>
+            <input type="text" id="prod-title" class="admin-form-control" placeholder="e.g. The Royal Marquise Tote" required>
+          </div>
+
+          <!-- Row 2: Category & Subcategory -->
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-form-label" for="prod-category">Category *</label>
+              <select id="prod-category" class="admin-form-control" required>
+                <option value="handbags">Handbags</option>
+                <option value="perfumes">Perfumes</option>
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label" for="prod-subcategory">Subcategory / Silhouette</label>
+              <input type="text" id="prod-subcategory" class="admin-form-control" placeholder="e.g. Structured Tote or Extrait de Parfum">
+            </div>
+          </div>
+
+          <!-- Row 3: Price & Compare Price -->
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-form-label" for="prod-price">Atelier Price ($ USD) *</label>
+              <input type="number" id="prod-price" class="admin-form-control" placeholder="3450" step="0.01" min="1" required>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label" for="prod-original-price">Original / Compare Price ($ USD)</label>
+              <input type="number" id="prod-original-price" class="admin-form-control" placeholder="3900 (optional)" step="0.01">
+            </div>
+          </div>
+
+          <!-- Row 4: Image Path & Live Preview -->
+          <div class="admin-form-group">
+            <label class="admin-form-label" for="prod-image">Image Path / URL *</label>
+            <input type="text" id="prod-image" class="admin-form-control" placeholder="Images/Handbags/... or https://..." required>
+            <div style="display:flex; align-items:center; gap:16px; margin-top:8px;">
+              <img id="prod-image-preview" src="../Images/Handbags/istockphoto-1271796113-1024x1024.jpg" alt="Preview" class="image-preview-box">
+              <div style="font-size:0.75rem; color:var(--admin-text-subtle);">
+                Enter relative path (e.g. <code>Images/Handbags/istockphoto-1271796113-1024x1024.jpg</code>) or a direct HTTPS URL.
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 5: Badge & Rating -->
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-form-label" for="prod-badge">Collection Badge</label>
+              <input type="text" id="prod-badge" class="admin-form-control" placeholder="e.g. New Arrival or Best Seller">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label" for="prod-rating">Customer Rating (1.0 - 5.0)</label>
+              <input type="number" id="prod-rating" class="admin-form-control" placeholder="4.9" step="0.1" min="1" max="5">
+            </div>
+          </div>
+
+          <!-- Row 6: Description -->
+          <div class="admin-form-group">
+            <label class="admin-form-label" for="prod-description">Full Luxury Description *</label>
+            <textarea id="prod-description" class="admin-form-control" rows="3" placeholder="Sculptural silhouette handcrafted with buttery soft nappa leather and solid gold hardware..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-product-modal-btn" class="btn-action">Cancel</button>
+          <button type="submit" id="save-product-submit-btn" class="btn-action btn-action-primary">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Save Creation</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="admin-toast-container" class="admin-toast-container"></div>
+
+  <!-- Firebase SDKs (CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase Config & Data -->
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/products.js"></script>
+
+  <!-- Admin Controller Scripts -->
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+  <script>
+    const runProducts = () => {
+      if (window.AdminDashboard && typeof AdminDashboard.initProductsPage === "function") {
+        AdminDashboard.initProductsPage();
+      }
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", runProducts);
+    } else {
+      runProducts();
+    }
+  </script>
+</body>
+</html>

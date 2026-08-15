@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join LuxeAura Maison | VIP Membership Registration</title>
+  <meta name="description" content="Create your LuxeAura account to enjoy bespoke concierge services, complimentary express delivery, and exclusive haute releases.">
+  
+  <link rel="icon" type="image/jpeg" href="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .auth-page-wrapper {
+      min-height: calc(100vh - 180px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent 50%),
+                  radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.05), transparent 50%),
+                  var(--bg-alt);
+    }
+    .auth-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 520px;
+      padding: 44px;
+      position: relative;
+    }
+    .auth-card-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .auth-brand-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      margin: 0 auto 16px auto;
+      display: block;
+      object-fit: cover;
+    }
+    .form-group {
+      margin-bottom: 20px;
+      width: 100%;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .form-control {
+      width: 100%;
+      box-sizing: border-box;
+      display: block;
+      padding: 13px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background-color: #FAFAF7;
+      border: 1.5px solid #DCD6CD;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .form-control:focus {
+      background-color: #FFFFFF;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+    .form-control::placeholder {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .password-input-group {
+      position: relative;
+      width: 100%;
+    }
+    .password-input-group .form-control {
+      padding-right: 46px;
+    }
+    .password-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+    .password-toggle-btn:hover {
+      color: var(--gold-dark);
+    }
+    .auth-alert {
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      align-items: center;
+      gap: 10px;
+    }
+    .auth-alert-error {
+      background: rgba(192, 57, 43, 0.08);
+      border: 1px solid rgba(192, 57, 43, 0.3);
+      color: #C0392B;
+    }
+    .auth-alert-success {
+      background: rgba(39, 174, 96, 0.08);
+      border: 1px solid rgba(39, 174, 96, 0.3);
+      color: #27AE60;
+    }
+    .auth-footer-links {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .auth-footer-links a {
+      color: var(--gold-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      margin-left: 4px;
+    }
+    @media (max-width: 576px) {
+      .auth-card {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body style="background-color:var(--bg-alt);">
+
+  <!-- Simple Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="brand-logo-link" aria-label="LuxeAura Homepage">
+        <img src="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Official Logo" class="brand-logo-img">
+        <div class="brand-name-group">
+          <span class="brand-title">LuxeAura</span>
+          <span class="brand-subtitle">High-End Fashion</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop Catalog</a>
+        <a href="handbags.html" class="nav-link">Handbags</a>
+        <a href="perfumes.html" class="nav-link">Perfumes</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Sign Up Form Container -->
+  <main class="auth-page-wrapper">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <img src="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Crest" class="auth-brand-logo">
+        <span class="section-subtitle" style="margin-bottom:4px;">VIP Patron Registration</span>
+        <h1 class="section-title" style="font-size:2rem; margin-bottom:8px;">Create Maison Account</h1>
+        <p style="font-size:0.85rem; color:var(--text-secondary); max-width:380px; margin:0 auto;">
+          Experience curated Italian leathercraft, signature perfumes, and personalized concierge privileges.
+        </p>
+      </div>
+
+      <!-- Alert Notification Banner -->
+      <div id="signup-alert" class="auth-alert">
+        <i class="fa-solid fa-circle-exclamation alert-icon"></i>
+        <span id="signup-alert-msg"></span>
+      </div>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label" for="signup-name">Full Name *</label>
+          <input type="text" id="signup-name" class="form-control" placeholder="e.g. Lady Genevieve Vance" required autocomplete="name">
+        </div>
+
+        <!-- Email Address -->
+        <div class="form-group">
+          <label class="form-label" for="signup-email">Email Address *</label>
+          <input type="email" id="signup-email" class="form-control" placeholder="genevieve@example.com" required autocomplete="email">
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="signup-pass">Password (Min. 6 Characters) *</label>
+          <div class="password-input-group">
+            <input type="password" id="signup-pass" class="form-control" placeholder="••••••••" required autocomplete="new-password" style="padding-right:42px;">
+            <button type="button" class="password-toggle-btn" data-target="signup-pass" aria-label="Toggle password visibility">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label class="form-label" for="signup-confirm-pass">Confirm Password *</label>
+          <div class="password-input-group">
+            <input type="password" id="signup-confirm-pass" class="form-control" placeholder="••••••••" required autocomplete="new-password" style="padding-right:42px;">
+            <button type="button" class="password-toggle-btn" data-target="signup-confirm-pass" aria-label="Toggle password visibility">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Terms Agreement -->
+        <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:24px; font-size:0.82rem; color:var(--text-secondary);">
+          <input type="checkbox" id="signup-terms" required style="margin-top:3px; accent-color:var(--gold-primary);">
+          <label for="signup-terms">
+            I agree to the LuxeAura Maison <a href="#" style="color:var(--gold-dark); text-decoration:underline;">Terms of Privileges</a> and <a href="#" style="color:var(--gold-dark); text-decoration:underline;">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="signup-submit-btn" class="btn btn-primary btn-lg" style="width:100%; box-shadow:var(--shadow-gold);">
+          <span>Create Maison Account</span>
+        </button>
+      </form>
+
+      <!-- Footer Switch to Login -->
+      <div class="auth-footer-links">
+        Already a distinguished member?
+        <a href="login.html" id="to-login-link">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Luxury Brand Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none; padding:20px 0;">
+        <div class="footer-bottom-content" style="justify-content:center;">
+          <p>© 2026 LuxeAura Haute Luxury Inc. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDKs (CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- App Core Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+
+  <!-- Page Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Password show/hide toggle
+      document.querySelectorAll(".password-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.target;
+          const input = document.getElementById(targetId);
+          if (input) {
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            btn.innerHTML = isPassword ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+          }
+        });
+      });
+
+      // Handle query redirect if user came from protected checkout
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectUrl = urlParams.get("redirect") || "index.html";
+      const toLoginLink = document.getElementById("to-login-link");
+      if (toLoginLink && urlParams.get("redirect")) {
+        toLoginLink.href = `login.html?redirect=${encodeURIComponent(urlParams.get("redirect"))}`;
+      }
+
+      // Check if user is already logged in
+      const currentUser = AuthService.getCurrentUser();
+      if (currentUser) {
+        window.location.href = redirectUrl;
+        return;
+      }
+
+      // Sign Up Submission
+      const form = document.getElementById("signup-form");
+      const alertBox = document.getElementById("signup-alert");
+      const alertMsg = document.getElementById("signup-alert-msg");
+      const submitBtn = document.getElementById("signup-submit-btn");
+
+      function showAlert(message, type = "error") {
+        alertBox.className = `auth-alert auth-alert-${type}`;
+        alertBox.style.display = "flex";
+        alertMsg.textContent = message;
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.style.display = "none";
+
+        const name = document.getElementById("signup-name").value.trim();
+        const email = document.getElementById("signup-email").value.trim();
+        const pass = document.getElementById("signup-pass").value;
+        const confirmPass = document.getElementById("signup-confirm-pass").value;
+
+        if (pass !== confirmPass) {
+          showAlert("The passwords entered do not match. Please re-enter.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Creating Your Maison Account...`;
+
+        try {
+          await AuthService.signUp(name, email, pass, confirmPass);
+          showAlert("Account created successfully! Welcome to LuxeAura Maison.", "success");
+          Store.showToast(`Welcome to LuxeAura, ${name}!`, "success");
+
+          setTimeout(() => {
+            window.location.href = redirectUrl;
+          }, 1000);
+        } catch (error) {
+          showAlert(error.message || "Failed to create account. Please verify your details.");
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

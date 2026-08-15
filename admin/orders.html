@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Orders & Fulfillment | LuxeAura Administration Portal</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="../Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Admin Styles -->
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand">
+          <img src="../Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Emblem">
+          <span class="sidebar-brand-text">LuxeAura</span>
+        </a>
+        <span class="sidebar-brand-badge">Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Operations</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="index.html" class="sidebar-link">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Overview</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="products.html" class="sidebar-link">
+              <i class="fa-solid fa-gem"></i>
+              <span>Products</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="orders.html" class="sidebar-link active">
+              <i class="fa-solid fa-box-archive"></i>
+              <span>Orders</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../shop.html" target="_blank" class="storefront-link-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>Live Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="admin-main">
+      <!-- Topbar Header -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-toggle" aria-label="Toggle Navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="page-breadcrumb-title">Client Orders & Fulfillment</h1>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Main Home Page Storefront Link -->
+          <a href="../index.html" class="admin-storefront-btn" title="Return to Main Storefront">
+            <i class="fa-solid fa-house"></i>
+            <span>Main Home Page</span>
+          </a>
+
+          <div class="admin-profile-menu">
+            <div class="admin-avatar" id="admin-avatar-initials">AD</div>
+            <div class="admin-info-text">
+              <span class="admin-name" id="admin-user-name">Administrator</span>
+              <span class="admin-role" id="admin-user-role">Master Administrator</span>
+            </div>
+          </div>
+
+          <button id="admin-logout-btn" class="admin-logout-btn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content Body -->
+      <main class="admin-content">
+        <!-- Orders Table Card -->
+        <div class="content-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-box-archive" style="color:var(--admin-accent);"></i>
+              Atelier Order Manifest
+              <span class="badge-count" id="admin-orders-total-count" style="font-size:0.75rem; background:rgba(59,130,246,0.15); color:var(--admin-primary); padding:3px 10px; border-radius:20px; font-weight:600;">--</span>
+            </h2>
+
+            <div class="card-actions">
+              <!-- Search Filter -->
+              <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="admin-order-search" class="admin-search-input" placeholder="Search by Order ID or Patron...">
+              </div>
+
+              <!-- Status Filter -->
+              <select id="admin-order-status-filter" class="admin-select">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="data-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order Reference</th>
+                  <th>Client Profile</th>
+                  <th>Acquisition Items</th>
+                  <th>Total Amount</th>
+                  <th>Status</th>
+                  <th>Date Registered</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table-tbody">
+                <tr>
+                  <td colspan="7" style="padding:30px; text-align:center;">
+                    <div class="admin-skeleton" style="height:28px; width:80%; margin:0 auto;"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Order Details & Status Update Modal -->
+  <div id="order-modal-backdrop" class="admin-modal-backdrop">
+    <div class="admin-modal" style="max-width:760px;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <h3 id="modal-order-ref-title" class="modal-title" style="margin:0;">
+            <i class="fa-solid fa-box-archive" style="color:var(--admin-accent);"></i>
+            Order Details
+          </h3>
+          <span id="modal-order-badge" class="status-pill status-pending">Pending</span>
+        </div>
+        <button type="button" id="close-order-modal-btn" class="modal-close-btn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="modal-order-id">
+
+        <!-- Section 1: Customer & Shipping Info Grid -->
+        <div class="order-detail-grid">
+          <!-- Client Information -->
+          <div class="order-info-block">
+            <div class="order-info-title">
+              <i class="fa-solid fa-user-tie"></i>
+              Patron Profile
+            </div>
+            <div class="order-info-row">
+              <span class="order-info-label">Full Name</span>
+              <span class="order-info-value" id="modal-client-name">--</span>
+            </div>
+            <div class="order-info-row">
+              <span class="order-info-label">Email Address</span>
+              <span class="order-info-value" id="modal-client-email">--</span>
+            </div>
+            <div class="order-info-row">
+              <span class="order-info-label">Phone</span>
+              <span class="order-info-value" id="modal-client-phone">--</span>
+            </div>
+            <div class="order-info-row">
+              <span class="order-info-label">Order Date</span>
+              <span class="order-info-value" id="modal-order-date">--</span>
+            </div>
+          </div>
+
+          <!-- Shipping Address -->
+          <div class="order-info-block">
+            <div class="order-info-title">
+              <i class="fa-solid fa-location-dot"></i>
+              Destination Address
+            </div>
+            <div id="modal-client-address" style="color:#FFFFFF; font-size:0.85rem; line-height:1.6;">
+              --
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Line Items -->
+        <div class="order-info-title" style="margin-bottom:8px;">
+          <i class="fa-solid fa-bag-shopping"></i>
+          Ordered Creations (<span id="modal-items-count">0</span>)
+        </div>
+        <div class="order-items-list" id="modal-order-items-container">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Section 3: Financial Summary & Status Control -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; align-items:start;">
+          <!-- Financial Totals -->
+          <div class="order-info-block">
+            <div class="order-info-title">
+              <i class="fa-solid fa-receipt"></i>
+              Financial Breakdown
+            </div>
+            <div class="order-info-row">
+              <span class="order-info-label">Subtotal</span>
+              <span class="order-info-value" id="modal-order-subtotal">$0.00</span>
+            </div>
+            <div class="order-info-row">
+              <span class="order-info-label">White-Glove Shipping</span>
+              <span class="order-info-value" style="color:var(--admin-success);">Complimentary</span>
+            </div>
+            <div class="order-info-row" style="border-top:1px solid var(--admin-border); padding-top:8px; margin-top:8px;">
+              <span class="order-info-label" style="font-weight:700; color:#FFF;">Grand Total</span>
+              <span class="order-info-value" id="modal-order-total" style="font-size:1.15rem; font-weight:700; color:var(--admin-accent);">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Status Update Controller -->
+          <div class="order-info-block" style="background:rgba(212,175,55,0.04); border-color:rgba(212,175,55,0.25);">
+            <div class="order-info-title">
+              <i class="fa-solid fa-truck-ramp-box"></i>
+              Update Fulfillment Status
+            </div>
+            <p style="font-size:0.78rem; color:var(--admin-text-subtle); margin-bottom:12px;">
+              Transition order lifecycle state in real-time across Firestore.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <select id="modal-order-status-select" class="admin-form-control" style="background:var(--admin-bg);">
+                <option value="Pending">🟡 Pending</option>
+                <option value="Processing">🔵 Processing</option>
+                <option value="Shipped">🟣 Shipped</option>
+                <option value="Delivered">🟢 Delivered</option>
+                <option value="Cancelled">🔴 Cancelled</option>
+              </select>
+              <button type="button" id="modal-update-status-btn" class="btn-action btn-action-primary" style="width:100%; justify-content:center; padding:10px;">
+                <i class="fa-solid fa-arrows-rotate"></i> Update Order Status
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="modal-close-footer-btn" class="btn-action">Close Window</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="admin-toast-container" class="admin-toast-container"></div>
+
+  <!-- Firebase SDKs (CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase Config & Data -->
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/products.js"></script>
+
+  <!-- Admin Controller Scripts -->
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+  <script>
+    const runOrders = () => {
+      if (window.AdminDashboard && typeof AdminDashboard.initOrdersPage === "function") {
+        AdminDashboard.initOrdersPage();
+      }
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", runOrders);
+    } else {
+      runOrders();
+    }
+  </script>
+</body>
+</html>

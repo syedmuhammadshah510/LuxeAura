@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Overview | LuxeAura Administration Portal</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="../Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Admin Styles -->
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand">
+          <img src="../Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Emblem">
+          <span class="sidebar-brand-text">LuxeAura</span>
+        </a>
+        <span class="sidebar-brand-badge">Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Operations</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="index.html" class="sidebar-link active">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Overview</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="products.html" class="sidebar-link">
+              <i class="fa-solid fa-gem"></i>
+              <span>Products</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="orders.html" class="sidebar-link">
+              <i class="fa-solid fa-box-archive"></i>
+              <span>Orders</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" target="_blank" class="storefront-link-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>Live Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="admin-main">
+      <!-- Topbar Header -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-toggle" aria-label="Toggle Navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="page-breadcrumb-title">Maison Overview & Analytics</h1>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Main Home Page Storefront Link -->
+          <a href="../index.html" class="admin-storefront-btn" title="Return to Main Storefront">
+            <i class="fa-solid fa-house"></i>
+            <span>Main Home Page</span>
+          </a>
+
+          <div class="admin-profile-menu">
+            <div class="admin-avatar" id="admin-avatar-initials">AD</div>
+            <div class="admin-info-text">
+              <span class="admin-name" id="admin-user-name">Administrator</span>
+              <span class="admin-role" id="admin-user-role">Master Administrator</span>
+            </div>
+          </div>
+
+          <button id="admin-logout-btn" class="admin-logout-btn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content Body -->
+      <main class="admin-content">
+        <!-- 4 Metric Cards Grid -->
+        <div class="metrics-grid">
+          <!-- Stat 1: Products -->
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Creations</div>
+              <div class="stat-value" id="stat-total-products">--</div>
+              <div class="stat-subtext">
+                <i class="fa-solid fa-gem"></i> Handbags & Perfumes
+              </div>
+            </div>
+            <div class="stat-icon-wrapper stat-icon-gold">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+          </div>
+
+          <!-- Stat 2: Orders -->
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Client Orders</div>
+              <div class="stat-value" id="stat-total-orders">--</div>
+              <div class="stat-subtext positive">
+                <i class="fa-solid fa-arrow-trend-up"></i> Live Atelier Orders
+              </div>
+            </div>
+            <div class="stat-icon-wrapper stat-icon-blue">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+          </div>
+
+          <!-- Stat 3: Customers -->
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Registered Patrons</div>
+              <div class="stat-value" id="stat-total-customers">--</div>
+              <div class="stat-subtext">
+                <i class="fa-solid fa-users"></i> VIP Client Database
+              </div>
+            </div>
+            <div class="stat-icon-wrapper stat-icon-purple">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+          </div>
+
+          <!-- Stat 4: Sales Revenue -->
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Gross Revenue</div>
+              <div class="stat-value" id="stat-total-sales">--</div>
+              <div class="stat-subtext positive">
+                <i class="fa-solid fa-circle-check"></i> Live Firestore Volume
+              </div>
+            </div>
+            <div class="stat-icon-wrapper stat-icon-green">
+              <i class="fa-solid fa-vault"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity & Orders Section -->
+        <div class="content-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-clock-rotate-left" style="color:var(--admin-accent);"></i>
+              Recent Client Acquisitions
+            </h2>
+            <div class="card-actions">
+              <a href="orders.html" class="btn-action">
+                <span>View All Orders</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="data-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order Reference</th>
+                  <th>Client Profile</th>
+                  <th>Quantity</th>
+                  <th>Total Amount</th>
+                  <th>Fulfillment Status</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="admin-recent-orders-tbody">
+                <tr>
+                  <td colspan="6" style="padding:30px; text-align:center;">
+                    <div class="admin-skeleton" style="height:28px; width:80%; margin:0 auto;"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs (CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase Config & Data -->
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/products.js"></script>
+
+  <!-- Admin Controller Scripts -->
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+  <script>
+    const runOverview = () => {
+      if (window.AdminDashboard && typeof AdminDashboard.initOverview === "function") {
+        AdminDashboard.initOverview();
+      }
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", runOverview);
+    } else {
+      runOverview();
+    }
+  </script>
+</body>
+</html>

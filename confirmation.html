@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed | LuxeAura Haute Luxury</title>
+  <meta name="description" content="Thank you for your acquisition. Your LuxeAura order has been confirmed and is being hand-packaged in our atelier.">
+  
+  <link rel="icon" type="image/jpeg" href="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .confirmation-hero {
+      text-align: center;
+      padding: 60px 20px 40px 20px;
+    }
+    .confirmation-check-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--gold-gradient);
+      color: #121110;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-gold);
+    }
+    .order-number-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid var(--border-gold);
+      padding: 6px 18px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-top: 10px;
+    }
+    .confirmation-card {
+      background-color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      padding: 36px;
+      margin-bottom: 30px;
+    }
+    .confirmation-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+    }
+    @media (max-width: 991px) {
+      .confirmation-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body style="background-color:var(--bg-alt);">
+
+  <!-- Simple Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="brand-logo-link" aria-label="LuxeAura Homepage">
+        <img src="Images/logo/Gemini_Generated_Image_3fs6573fs6573fs6.jpg" alt="LuxeAura Official Logo" class="brand-logo-img">
+        <div class="brand-name-group">
+          <span class="brand-title">LuxeAura</span>
+          <span class="brand-subtitle">High-End Fashion</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="shop.html" class="btn btn-outline btn-sm">Explore More</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:20px; padding-bottom:80px;">
+    <div class="container" style="max-width:1040px;">
+      <!-- Hero Confirmation -->
+      <div class="confirmation-hero">
+        <div class="confirmation-check-icon"><i class="fa-solid fa-check"></i></div>
+        <span class="section-subtitle">Acquisition Confirmed</span>
+        <h1 class="section-title">Thank You For Your Patronage</h1>
+        <p class="section-description" id="confirmation-greeting" style="max-width:580px; margin:0 auto;">
+          Your order has been registered in our Parisian atelier. A formal receipt and dispatch notification have been transmitted to your email.
+        </p>
+        <div>
+          <span class="order-number-badge" id="order-number-display">Order #LA-2026-84920</span>
+        </div>
+      </div>
+
+      <!-- Main Order Details Grid -->
+      <div class="confirmation-grid">
+        <!-- Left: Items Recap -->
+        <div class="confirmation-card">
+          <h3 style="font-family:var(--font-serif); font-size:1.6rem; font-weight:600; margin-bottom:20px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px;">
+            Purchased Masterpieces
+          </h3>
+          <div id="confirmation-items-container">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Total Calculation -->
+          <div style="border-top:1px solid var(--border-subtle); padding-top:18px; margin-top:20px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem; color:var(--text-secondary);">
+              <span>Subtotal</span>
+              <span id="conf-subtotal">$0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem; color:var(--text-secondary);">
+              <span>Courier Delivery</span>
+              <span id="conf-shipping">Complimentary</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem; color:#27AE60;" id="conf-discount-row">
+              <span>Promo Privilege</span>
+              <span id="conf-discount">-$0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem; color:var(--text-secondary);">
+              <span>Estimated Tax</span>
+              <span id="conf-tax">$0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; margin-top:14px; border-top:2px solid var(--border-subtle); font-family:var(--font-serif); font-size:1.6rem; font-weight:700;">
+              <span>Grand Total</span>
+              <span id="conf-total">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Shipping & Customer Info -->
+        <div>
+          <div class="confirmation-card">
+            <h3 style="font-family:var(--font-serif); font-size:1.4rem; font-weight:600; margin-bottom:16px; border-bottom:1px solid var(--border-subtle); padding-bottom:10px;">
+              Delivery Details
+            </h3>
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-weight:600;">Recipient</div>
+              <div style="font-weight:700; font-size:0.95rem;" id="conf-cust-name">Madame Connoisseur</div>
+              <div style="font-size:0.85rem; color:var(--text-secondary);" id="conf-cust-email">email@example.com</div>
+              <div style="font-size:0.85rem; color:var(--text-secondary);" id="conf-cust-phone">+1 (555) 000-0000</div>
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-weight:600;">Shipping Address</div>
+              <div style="font-size:0.9rem; color:var(--text-secondary); line-height:1.5;" id="conf-shipping-address">
+                740 Park Avenue<br>New York, NY 10021, United States
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-weight:600;">Courier Service</div>
+              <div style="font-weight:600; font-size:0.9rem; color:var(--gold-dark);" id="conf-shipping-method">Complimentary Express Courier</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);" id="conf-est-delivery">Estimated Delivery: 3-5 Business Days</div>
+            </div>
+          </div>
+
+          <!-- Actions Card -->
+          <div class="confirmation-card" style="text-align:center;">
+            <a href="shop.html" class="btn btn-primary" style="width:100%; margin-bottom:12px;">
+              <i class="fa-solid fa-bag-shopping"></i> Continue Shopping
+            </a>
+            <button class="btn btn-outline" style="width:100%;" onclick="window.print()">
+              <i class="fa-solid fa-print"></i> Print Maison Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Luxury Brand Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none; padding:20px 0;">
+        <div class="footer-bottom-content" style="justify-content:center;">
+          <p>© 2026 LuxeAura Haute Luxury Inc. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDKs (CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const order = OrderService.getLatestOrder();
+
+      if (!order) {
+        // Fallback demo order if visited directly
+        document.getElementById("order-number-display").textContent = "Order #LA-2026-94810";
+        document.getElementById("confirmation-items-container").innerHTML = `
+          <div style="padding:20px 0; text-align:center; color:var(--text-muted);">
+            Sample Order Overview Displayed.
+          </div>
+        `;
+        return;
+      }
+
+      // Populate Firestore Order Document ID as the Order Number
+      const orderId = order.orderNumber || order.id || "LA-2026-84920";
+      document.getElementById("order-number-display").textContent = `Maison Order ID: #${orderId}`;
+
+      // Populate Customer Info
+      const cust = order.customer || {};
+      const custName = cust.name || cust.fullName || "Distinguished Patron";
+      const custEmail = cust.email || "client@example.com";
+      const custPhone = cust.phone || "On File";
+
+      document.getElementById("confirmation-greeting").innerHTML = `
+        Dear <strong>${custName}</strong>, your acquisition has been registered in our atelier (Status: <strong>${order.status || 'Pending'}</strong>). A confirmation receipt has been transmitted to <strong>${custEmail}</strong>.
+      `;
+      document.getElementById("conf-cust-name").textContent = custName;
+      document.getElementById("conf-cust-email").textContent = custEmail;
+      document.getElementById("conf-cust-phone").textContent = custPhone;
+
+      // Shipping Address
+      const addr = order.shippingAddress || (cust.address || {});
+      if (typeof addr === "object") {
+        document.getElementById("conf-shipping-address").innerHTML = `
+          ${addr.street || addr.address || '34 Avenue Montaigne'} ${addr.apt ? `(${addr.apt})` : ''}<br>
+          ${addr.city || 'Paris'}, ${addr.state || 'IDF'} ${addr.zip || '75008'}<br>
+          ${addr.country || 'France'}
+        `;
+      } else if (typeof addr === "string") {
+        document.getElementById("conf-shipping-address").textContent = addr;
+      }
+
+      if (order.shippingMethod) {
+        document.getElementById("conf-shipping-method").textContent = order.shippingMethod;
+      }
+      document.getElementById("conf-est-delivery").textContent = order.estimatedDelivery || "Estimated Dispatch: 3-5 Business Days (Express Courier)";
+
+      // Populate Items
+      if (order.items && order.items.length > 0) {
+        document.getElementById("confirmation-items-container").innerHTML = order.items.map(item => {
+          const itemTitle = item.title || item.name || "Haute Creation";
+          const itemPrice = Number(item.price) || 0;
+          const itemQty = Number(item.quantity) || 1;
+          const itemSubtotal = Number(item.subtotal) || (itemPrice * itemQty);
+          return `
+            <div style="display:grid; grid-template-columns:64px 1fr auto; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--border-subtle);">
+              <img src="${item.image || 'Images/Handbags/istockphoto-1271796113-1024x1024.jpg'}" alt="${itemTitle}" style="width:64px; height:72px; object-fit:cover; border-radius:var(--radius-sm); background:var(--bg-alt);">
+              <div>
+                <h4 style="font-family:var(--font-serif); font-size:1.05rem; font-weight:600; line-height:1.2; margin-bottom:2px;">${itemTitle}</h4>
+                ${item.selectedOption ? `<div style="font-size:0.75rem; color:var(--text-muted);">${item.selectedOption}</div>` : ''}
+                <div style="font-size:0.8rem; color:var(--text-secondary);">Qty: <strong>${itemQty}</strong> × ${Store.formatPrice(itemPrice)}</div>
+              </div>
+              <div style="font-family:var(--font-accent); font-weight:700; font-size:0.95rem; color:var(--text-primary);">
+                ${Store.formatPrice(itemSubtotal)}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Populate Pricing
+      const subtotal = Number(order.subtotal || (order.pricing && order.pricing.subtotal) || 0);
+      const discount = Number(order.discount || (order.pricing && order.pricing.discount) || 0);
+      const shippingCost = Number(order.shippingCost || (order.pricing && order.pricing.shippingCost) || 0);
+      const tax = Number(order.tax || (order.pricing && order.pricing.tax) || 0);
+      const total = Number(order.total || (order.pricing && order.pricing.total) || (subtotal - discount + shippingCost + tax));
+
+      document.getElementById("conf-subtotal").textContent = Store.formatPrice(subtotal);
+      document.getElementById("conf-shipping").textContent = shippingCost === 0 ? "Complimentary" : Store.formatPrice(shippingCost);
+      
+      const discRow = document.getElementById("conf-discount-row");
+      if (discount > 0) {
+        discRow.style.display = "flex";
+        document.getElementById("conf-discount").textContent = `-${Store.formatPrice(discount)}`;
+      } else {
+        discRow.style.display = "none";
+      }
+
+      document.getElementById("conf-tax").textContent = Store.formatPrice(tax);
+      document.getElementById("conf-total").textContent = Store.formatPrice(total);
+    });
+  </script>
+</body>
+</html>
