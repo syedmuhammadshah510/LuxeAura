@@ -212,19 +212,54 @@ const AdminAuth = {
     const attachToggle = () => {
       const toggleBtn = document.querySelector(".mobile-menu-toggle");
       const sidebar = document.querySelector(".admin-sidebar");
+      let backdrop = document.querySelector(".admin-sidebar-backdrop");
+
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.className = "admin-sidebar-backdrop";
+        document.body.appendChild(backdrop);
+      }
+
+      const closeSidebar = () => {
+        if (sidebar) sidebar.classList.remove("open");
+        if (backdrop) backdrop.classList.remove("active");
+        document.body.style.overflow = "";
+      };
+
+      const openSidebar = () => {
+        if (sidebar) sidebar.classList.add("open");
+        if (backdrop) backdrop.classList.add("active");
+        document.body.style.overflow = "hidden";
+      };
 
       if (toggleBtn && sidebar && !toggleBtn.dataset.bound) {
         toggleBtn.dataset.bound = "true";
         toggleBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          sidebar.classList.toggle("open");
+          if (sidebar.classList.contains("open")) {
+            closeSidebar();
+          } else {
+            openSidebar();
+          }
         });
 
-        // Close sidebar when clicking outside on mobile
-        document.addEventListener("click", (e) => {
-          if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target) && sidebar.classList.contains("open")) {
-            sidebar.classList.remove("open");
-          }
+        // Close sidebar when clicking backdrop or close buttons
+        if (backdrop) {
+          backdrop.addEventListener("click", closeSidebar);
+        }
+
+        const closeBtn = document.querySelector(".sidebar-close-btn");
+        if (closeBtn) {
+          closeBtn.addEventListener("click", closeSidebar);
+        }
+
+        // Close sidebar on link clicks in mobile view
+        sidebar.querySelectorAll(".sidebar-link").forEach(link => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 1024) {
+              closeSidebar();
+            }
+          });
         });
       }
     };
