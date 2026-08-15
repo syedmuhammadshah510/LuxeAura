@@ -203,7 +203,7 @@ function renderProductDetails(product) {
         </div>
 
         <!-- Trust Badges -->
-        <div style="display:flex; gap:20px; padding:18px 0; border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle); margin-bottom:24px; font-size:0.8rem; color:var(--text-secondary);">
+        <div class="detail-trust-badges" style="display:flex; flex-wrap:wrap; gap:14px; padding:18px 0; border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle); margin-bottom:24px; font-size:0.8rem; color:var(--text-secondary);">
           <div><i class="fa-solid fa-shield-halved" style="color:var(--gold-dark); margin-right:6px;"></i> 100% Authentic Guarantee</div>
           <div><i class="fa-solid fa-box-open" style="color:var(--gold-dark); margin-right:6px;"></i> Signature Gift Box</div>
           <div><i class="fa-solid fa-rotate-left" style="color:var(--gold-dark); margin-right:6px;"></i> 30-Day Returns</div>
