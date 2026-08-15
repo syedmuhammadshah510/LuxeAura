@@ -210,27 +210,27 @@ const AuthService = {
         const firstName = displayName.split(" ")[0];
         
         container.innerHTML = `
-          <div class="user-profile-menu" style="position:relative; display:inline-block;">
-            <button class="action-btn user-menu-trigger" style="width:auto; padding:6px 14px; border-radius:var(--radius-full); background:var(--gold-soft); border:1px solid var(--border-gold); gap:8px; font-size:0.82rem; font-weight:600; color:var(--text-primary);">
-              <i class="fa-solid fa-crown" style="color:var(--gold-dark); font-size:0.8rem;"></i>
-              <span>${firstName}</span>
-              <i class="fa-solid fa-chevron-down" style="font-size:0.68rem; color:var(--text-muted);"></i>
+          <div class="user-profile-menu">
+            <button class="action-btn user-menu-trigger" aria-label="User Account Menu" title="${displayName}">
+              <i class="fa-solid fa-crown user-menu-icon"></i>
+              <span class="user-menu-name">${firstName}</span>
+              <i class="fa-solid fa-chevron-down user-menu-chevron"></i>
             </button>
-            <div class="user-dropdown-menu" style="display:none; position:absolute; top:calc(100% + 8px); right:0; width:220px; background:#FFFFFF; border:1px solid var(--border-gold); border-radius:var(--radius-md); box-shadow:var(--shadow-lg); z-index:1100; padding:12px 0;">
-              <div style="padding:8px 16px; border-bottom:1px solid var(--border-subtle); margin-bottom:6px;">
-                <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--gold-dark); font-weight:700;">LuxeAura Member</div>
-                <div style="font-size:0.88rem; font-weight:600; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${user.email || ''}</div>
+            <div class="user-dropdown-menu">
+              <div class="user-dropdown-header">
+                <div class="user-dropdown-badge">LuxeAura Member</div>
+                <div class="user-dropdown-name">${displayName}</div>
+                <div class="user-dropdown-email">${user.email || ''}</div>
               </div>
-              <a href="shop.html" style="display:flex; align-items:center; gap:10px; padding:8px 16px; font-size:0.85rem; color:var(--text-primary); transition:background 0.2s;" onmouseover="this.style.background='var(--bg-alt)'" onmouseout="this.style.background='transparent'">
-                <i class="fa-solid fa-bag-shopping" style="color:var(--gold-dark); width:16px;"></i> My Catalog
+              <a href="shop.html" class="user-dropdown-link">
+                <i class="fa-solid fa-bag-shopping"></i> My Catalog
               </a>
-              <a href="checkout.html" style="display:flex; align-items:center; gap:10px; padding:8px 16px; font-size:0.85rem; color:var(--text-primary); transition:background 0.2s;" onmouseover="this.style.background='var(--bg-alt)'" onmouseout="this.style.background='transparent'">
-                <i class="fa-solid fa-credit-card" style="color:var(--gold-dark); width:16px;"></i> Express Checkout
+              <a href="checkout.html" class="user-dropdown-link">
+                <i class="fa-solid fa-credit-card"></i> Express Checkout
               </a>
-              <div style="border-top:1px solid var(--border-subtle); margin-top:6px; padding-top:6px;">
-                <button id="nav-logout-btn" style="width:100%; text-align:left; display:flex; align-items:center; gap:10px; padding:8px 16px; font-size:0.85rem; color:#C0392B; transition:background 0.2s; cursor:pointer;" onmouseover="this.style.background='var(--bg-alt)'" onmouseout="this.style.background='transparent'">
-                  <i class="fa-solid fa-arrow-right-from-bracket" style="width:16px;"></i> Sign Out
+              <div class="user-dropdown-divider">
+                <button id="nav-logout-btn" class="user-dropdown-logout-btn">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
                 </button>
               </div>
             </div>
@@ -245,12 +245,16 @@ const AuthService = {
         if (trigger && dropdown) {
           trigger.addEventListener("click", (e) => {
             e.stopPropagation();
-            const isOpen = dropdown.style.display === "block";
-            dropdown.style.display = isOpen ? "none" : "block";
+            const isOpen = dropdown.classList.contains("active");
+            if (isOpen) {
+              dropdown.classList.remove("active");
+            } else {
+              dropdown.classList.add("active");
+            }
           });
 
           document.addEventListener("click", () => {
-            dropdown.style.display = "none";
+            dropdown.classList.remove("active");
           });
         }
 
@@ -262,9 +266,9 @@ const AuthService = {
         }
       } else {
         container.innerHTML = `
-          <a href="login.html" class="action-btn" title="Sign In" aria-label="Sign In" style="width:auto; padding:6px 12px; gap:6px; font-family:var(--font-accent); font-size:0.82rem; font-weight:600; color:var(--text-primary); white-space:nowrap; display:inline-flex; align-items:center;">
+          <a href="login.html" class="action-btn auth-signin-btn" title="Sign In" aria-label="Sign In">
             <i class="fa-regular fa-user"></i>
-            <span class="auth-btn-text" style="text-transform:uppercase; letter-spacing:1px; white-space:nowrap;">Sign In</span>
+            <span class="auth-btn-text">Sign In</span>
           </a>
         `;
       }

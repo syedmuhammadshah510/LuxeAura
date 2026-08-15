@@ -94,15 +94,15 @@
             <button class="filter-pill" data-category="perfumes">Perfumes (17)</button>
           </div>
 
-          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+          <div class="catalog-toolbar-actions">
             <!-- Filter Search -->
-            <div style="position:relative;">
-              <input type="text" id="shop-search-filter" placeholder="Filter by keyword..." style="background:#FFFFFF; border:1px solid var(--border-medium); border-radius:var(--radius-full); padding:8px 16px 8px 34px; font-size:0.82rem; width:180px;">
+            <div class="catalog-search-box">
+              <input type="text" id="shop-search-filter" class="catalog-search-input" placeholder="Filter by keyword...">
               <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:0.75rem; color:#8C8680;"></i>
             </div>
 
             <!-- Sort -->
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div class="catalog-sort-box">
               <label for="shop-sort" style="font-size:0.82rem; font-weight:600; text-transform:uppercase; color:var(--text-secondary);">Sort:</label>
               <select id="shop-sort" class="catalog-sort-select">
                 <option value="featured">Featured / Curated</option>

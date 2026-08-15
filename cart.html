@@ -59,9 +59,9 @@
         <h1 class="section-title" style="margin-bottom:0;">Your Haute Shopping Bag</h1>
       </div>
 
-      <div id="full-cart-container" style="display:grid; grid-template-columns:1.35fr 0.65fr; gap:36px; align-items:start;">
+      <div id="full-cart-container" class="full-cart-layout">
         <!-- Left: Cart Items Table / List -->
-        <div style="background:#FFFFFF; border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:30px; box-shadow:var(--shadow-xs);">
+        <div class="cart-items-card" style="background:#FFFFFF; border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:clamp(16px, 3vw, 30px); box-shadow:var(--shadow-xs);">
           <div class="shipping-goal-text" id="full-cart-shipping-text" style="font-size:0.85rem; font-weight:600; margin-bottom:8px; display:flex; justify-content:space-between;">
             <span>Add $250 for Complimentary Express Shipping</span>
             <span>0%</span>
@@ -76,7 +76,7 @@
         </div>
 
         <!-- Right: Summary Card -->
-        <div style="background:#FFFFFF; border:1px solid var(--border-gold); border-radius:var(--radius-lg); padding:30px; box-shadow:var(--shadow-sm); position:sticky; top:30px;">
+        <div class="cart-summary-card" style="background:#FFFFFF; border:1px solid var(--border-gold); border-radius:var(--radius-lg); padding:clamp(16px, 3vw, 30px); box-shadow:var(--shadow-sm);">
           <h3 style="font-family:var(--font-serif); font-size:1.6rem; font-weight:600; margin-bottom:16px;">
             Summary
           </h3>
